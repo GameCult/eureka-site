@@ -1,16 +1,15 @@
 # How we built a PS1 dungeon to sell a code-review workflow
 
-[Eureka](https://eureka.gamecult.org/forge/GameCult/Eureka) is a Claude Code skill built on
-one rule: the agent that writes the code does not get to certify that the code
-works. It needed a landing page. This repo is that page, and it turned into a
-PlayStation 1 game you scroll through.
+[Eureka](https://eureka.gamecult.org/forge/GameCult/Eureka) is a harness-agnostic agent skill and
+persistent repo stewardship pipeline built on one rule: nothing grades its own work. It needed a
+landing page. This repo is that page, and it turned into a PlayStation 1 game you scroll through.
 
 Served at **https://eureka.gamecult.org/**.
 
 ## Front Door
 
 - **Value:** the landing page for [Eureka](https://eureka.gamecult.org/forge/GameCult/Eureka), a scroll-driven WebGL dungeon rendered as a PlayStation 1 game, plus MIT-licensed parts you can lift: a PS1 material and dither pass for three.js, a scroll-on-rails camera pattern, and self-contained organ builders.
-- **Problem:** explain a code-review workflow (the agent that writes the code does not certify it) as something you travel through rather than read about.
+- **Problem:** explain persistent repo stewardship and independent adversarial verification as something you travel through rather than read about.
 - **Entry points:**
   - `prototype/index.html`: the copy; each `<section data-stop>` pins one camera stop.
   - `prototype/ps1.js`: the reusable PS1 kit (`ps1()` material, `framebuffer()`); `prototype/organs.js`: the organ builders; `prototype/world.js`: the scene and `ROUTE`; `prototype/main.js`: the scroll timeline.
