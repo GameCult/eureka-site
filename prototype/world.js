@@ -99,13 +99,10 @@ export const ROUTE = [
   { id: 'mind',          p: V(5, -24, -17),            l: V(0, -29, -26) },
   { id: 'mutation',      p: V(-4, -29.5, -23.5),       l: V(1, -32, -31) },
   {                      p: V(0, -35, -33),            l: V(-4, -37, -44) },
-  { id: 'falsegreens',   p: V(3, -37, -45),            l: V(-3.4, -37.4, -45) },
-  {                      p: V(9.4, -37.6, -44.2),      l: V(9, -38.3, -48.4) },
-  {                      p: V(15.4, -37.6, -45.8),     l: V(15, -38.3, -41.6) },
-  {                      p: V(21.4, -37.6, -44.2),     l: V(21, -38.3, -48.4) },
-  {                      p: V(27.4, -37.6, -45.8),     l: V(27, -38.3, -41.6) },
-  {                      p: V(33.4, -37.6, -44.2),     l: V(33, -38.3, -48.4) },
-  { id: 'pattern',       p: V(37, -37, -45),           l: V(41, -37.5, -38) },
+  { id: 'case1',         p: V(9.5, -37.4, -43.2),      l: V(9.5, -38.1, -48.4) },
+  { id: 'case2',         p: V(17.5, -37.4, -43.2),     l: V(17.5, -38.1, -48.4) },
+  { id: 'case3',         p: V(25.5, -37.4, -43.2),     l: V(25.5, -38.1, -48.4) },
+  { id: 'pattern',       p: V(34.5, -37.2, -43.8),     l: V(33.5, -38.1, -48.4) },
   { id: 'scars',         p: V(41, -37.2, -34),         l: V(38.5, -37.5, -28) },
   { id: 'cost',          p: V(41, -36.8, -22),         l: V(44, -37, -16) },
   {                      p: V(41, -38.5, -6),          l: V(26, -48, 2) },
@@ -294,13 +291,13 @@ export function buildWorld() {
   }
   const glass = ps1({ color: 0x9fc4e8, rim: 0xbfe3ff, alpha: 0.22, side: THREE.DoubleSide });
   const brass = ps1({ color: 0xb08a4a, emissive: true });
-  // One illustration: the mutation runner's four false greens (Eureka tools/, 2026-10-01), and an empty case.
+  // Hall of Bugs: all four cases lined cleanly along the north wall (no 180-degree whiplash),
+  // one real scar per stop plus an empty case waiting for the next failure.
   const CASES = [
-    [9, 'north', 11, '#6a5a78', '#a795c3', 'No.01 BUILD TYPO', 'READ GREEN  SOUL CAUGHT'],
-    [15, 'south', 12, '#78604a', '#c3a587', 'No.02 LABEL SPLIT', 'READ GREEN  SOUL CAUGHT'],
-    [21, 'north', 13, '#4a7868', '#87c3ad', 'No.03 LEFTOVER FILE', 'READ GREEN  SOUL CAUGHT'],
-    [27, 'south', 14, '#78784a', '#c3c387', 'No.04 RUNS ONCE', 'READ GREEN  SOUL CAUGHT'],
-    [33, 'north', 0, null, null, 'No.05', 'EMPTY'],
+    [9.5,  'north', 11, '#6a5a78', '#a795c3', 'No.01 FALSE GREENS', 'VERIFIER LIED x4'],
+    [17.5, 'north', 12, '#78604a', '#c3a587', 'No.02 KILL BY NAME', 'WIPED NODE ON BOX'],
+    [25.5, 'north', 13, '#4a7868', '#87c3ad', 'No.03 734-CALL LOOP', '471M CACHE READS'],
+    [33.5, 'north', 0,  null,      null,      'No.04 EMPTY',        'NEXT SCAR'],
   ];
   for (const [x, side, seed, body, leg, l1, l2] of CASES) {
     const g = new THREE.Group(); g.position.set(x, -40, side === 'north' ? -48.4 : -41.6); g.rotation.y = side === 'north' ? 0 : Math.PI; scene.add(g);

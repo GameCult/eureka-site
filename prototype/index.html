@@ -169,12 +169,28 @@
     </div>
   </section>
 
-  <!-- The specimen gallery -->
-  <section class="prose right" data-stop="falsegreens">
+  <!-- The Hall of Bugs -->
+  <section class="prose right" data-stop="case1">
     <div class="panel">
-      <p class="label">One illustration, 2026-10-01</p>
-      <h2>Our mutation runner reported false greens four times before it shipped.</h2>
-      <p>The tool that tells Soul whether a mutant was caught went through four Soul passes before it stopped lying. A typo in the build step read as green. A mutant's label could split the table it was tallied from. A test's leftover file made an uncovered mutant read as caught. A test that could not run twice made every mutant read as caught, and the job exited green. Four passes, four fix commits, reproducers committed next to the tool. That is the ordinary case here.</p>
+      <p class="label">Specimen 01 · False greens</p>
+      <h2>Our mutation runner lied four times before it shipped.</h2>
+      <p>The tool that tells Soul whether a mutant was caught went through four Soul passes before it stopped reporting false greens. A typo in the build step read as green. A mutant's label split the tally table. A leftover test file marked uncovered code as caught. A test that could not run twice made every mutant pass. Four passes, four fix commits, reproducers committed beside the tool.</p>
+    </div>
+  </section>
+
+  <section class="prose right" data-stop="case2">
+    <div class="panel">
+      <p class="label">Specimen 02 · Cleanup by name</p>
+      <h2>An agent cleaned up a hung worker and wiped the workstation.</h2>
+      <p>When a background test stalled, the agent killed every Node process by name instead of the PID it spawned, taking down unrelated services on a shared machine. The rule went straight into the changelog: capture the PID you launched and kill nothing else.</p>
+    </div>
+  </section>
+
+  <section class="prose right" data-stop="case3">
+    <div class="panel">
+      <p class="label">Specimen 03 · Context burn</p>
+      <h2>Four workers burned 471 million cache reads tuning one point per turn.</h2>
+      <p>Each tool call re-reads the entire conversation context, so tuning parameters one value at a time grows cost quadratically. Four Hands runs blew past 300 calls each in a single night. Now Hands batches sweeps into one script and hands off before context balloons.</p>
     </div>
   </section>
 
@@ -190,8 +206,8 @@
   <section class="prose right" data-stop="scars">
     <div class="panel">
       <p class="label">Rules are scars</p>
-      <h2>The changelog keeps each rule next to what broke.</h2>
-      <p>Kill only the process you started: a cleanup by name took down every Node process on a shared workstation. A test's inputs come from production: 735 tests stayed green while every subagent invocation was being refused. A library loaded by name is unproven until its identity is checked: a Windows suite passed against an unrelated copy of <code>msquic.dll</code>. Batch parameter sweeps into one script: four Hands runs burned 471 million cache-read tokens tuning one point per tool call.</p>
+      <h2>Every rule sits next to what broke.</h2>
+      <p>Every constraint in Eureka's changelog records the concrete failure that earned it, so a future contributor can check whether the rule still protects something real or delete it cleanly.</p>
     </div>
   </section>
 
