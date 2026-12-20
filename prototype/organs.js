@@ -4,7 +4,7 @@
 // Every builder returns { group, update(t, k) } where k in [0,1] is how close the
 // camera's scroll position is to that organ's stop (0 far, 1 at the stop).
 import * as THREE from 'three';
-import { ps1, flat, lineGeo, circlePts } from './ps1.js';
+import { ps1, flat, lineGeo, circlePts } from './ps1.js?v=20261220c';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const lathe = (pts, segs) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), segs);

@@ -1,8 +1,8 @@
 // Eureka: a PS1-style world the camera flies through as the page scrolls.
 // One timeline owns everything: scroll position -> path parameter u -> camera, organs, staccato lines.
 import * as THREE from 'three';
-import { shared, framebuffer } from './ps1.js';
-import { buildWorld } from './world.js';
+import { shared, framebuffer } from './ps1.js?v=20261220c';
+import { buildWorld } from './world.js?v=20261220c';
 
 const smooth = (x) => x * x * (3 - 2 * x);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
