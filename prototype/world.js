@@ -74,7 +74,7 @@ const OC = V(0, -17, -5);  // Eureka's organ chamber, Self at the centre
 const EC = V(20, -49, 4);  // the vanishing twin: Epiphany's chamber
 const R_EUREKA = 6, R_EPIPHANY = 9, ORGAN_Y = -16.8;
 const orbit = (c, deg, r, y) => { const a = deg * Math.PI / 180; return V(c.x + Math.cos(a) * r, y, c.z - Math.sin(a) * r); };
-const org = Object.fromEntries(['imagination', 'hands', 'soul', 'life', 'eyes'].map(id => [id, O.slot(OC, id, R_EUREKA).setY(ORGAN_Y)]));
+const org = Object.fromEntries(['imagination', 'body', 'hands', 'soul', 'life', 'eyes', 'face'].map(id => [id, O.slot(OC, id, R_EUREKA).setY(ORGAN_Y)]));
 const up = (v, d = 0.3) => v.clone().setY(v.y + d);
 
 export const ROUTE = [
@@ -84,14 +84,16 @@ export const ROUTE = [
   { id: 'commons',       p: V(-0.4, -3, 4.1),          l: V(-0.3, -13, 3.4) },
   { id: 'method',        p: V(-0.4, -9, 4.0),          l: V(-0.2, -18, 3.0) },
   { id: 'faculties',     p: V(-0.3, -12.4, 4.4),       l: V(0, -17.5, -4) },
-  {                      p: orbit(OC, 200, 8.2, -15.5), l: V(-2, -16.8, -6) },
+  {                      p: orbit(OC, 175, 8.6, -15.6), l: V(-2, -16.8, -6) },
   { id: 'imagination',   p: orbit(OC, 135, 7.8, -15.8), l: up(org.imagination) },
-  {                      p: orbit(OC, 190, 8.4, -15.8), l: OC.clone() },
+  { id: 'body',          p: orbit(OC, 208, 7.6, -15.5), l: org.body },
   { id: 'hands',         p: orbit(OC, 250, 7.5, -15.6), l: org.hands },
   { id: 'soul',          p: orbit(OC, 330, 7.5, -15.6), l: org.soul },
   { id: 'self',          p: orbit(OC, 20, 3.3, -14.6),  l: up(OC, 0.2) },
   { id: 'life',          p: orbit(OC, 98, 7.2, -15.6),  l: org.life },
   { id: 'eyes',          p: orbit(OC, 46, 10.2, -15.4), l: up(org.eyes, 0.2) },
+  {                      p: orbit(OC, 355, 9.0, -15.4), l: OC.clone() },
+  { id: 'face',          p: orbit(OC, 300, 7.0, -15.4), l: org.face },
   { id: 'operator',      p: V(2.2, -14.3, 5.5),        l: V(0, -16.6, -5) },
   {                      p: V(9.5, -15, -13),          l: V(3, -26, -22) },
   { id: 'mind',          p: V(5, -24, -17),            l: V(0, -29, -26) },
@@ -181,17 +183,18 @@ export function buildWorld() {
     return o;
   }
 
-  // Eureka: six faculties lit. The seat where Epiphany kept Face is the viewer's.
+  // Eureka: all eight faculties lit in her chamber; the operator's seat faces them from the entrance.
   chamber(OC, -19, 11, 11.5, 8, 7);
   const guide = new THREE.Line(lineGeo(circlePts(0.78 * R_EUREKA, 40)), ps1({ color: 0x1d5a5a, emissive: true }));
   guide.position.set(OC.x, -18.95, OC.z); scene.add(guide);
   place(O.self, up(OC, 0.4 + ORGAN_Y - OC.y), 'self', 1, -19);
   for (const id of ['imagination', 'hands', 'soul', 'life']) place(O[id], org[id], id, 1, -19);
+  place(O.body, org.body, 'body', 1, -19);
+  place(O.face, org.face, 'face', 1, -19);
   place(O.eyes, org.eyes, 'eyes', 0.95, -19).group.lookAt(ROUTE.find(k => k.id === 'eyes').p); // the lens faces its stop
 
-  // The vanishing twin: Epiphany's chamber after Eureka absorbed her. All eight cages stand, mostly empty.
-  // Eyes has already gone to Eureka (a thread marks the way it went); Body and Face rise out of their
-  // cages and drift toward Eureka's chamber as the page passes through.
+  // The vanishing twin: Epiphany's chamber after Eureka absorbed her. All eight cages stand empty;
+  // departing threads rise from Eyes, Body, and Face toward Eureka's chamber above.
   chamber(EC, -52, 14, 14.5, 10, 12);
   const toViewer = V(32.5 - EC.x, 0, 8 - EC.z).normalize();
   const toEureka = V(OC.x - EC.x, 0, OC.z - EC.z).normalize();
@@ -206,20 +209,9 @@ export function buildWorld() {
   }
   const threadMat = ps1({ color: 0x6f8aa0, emissive: true });
   const thread = (a, b) => { const l = new THREE.Line(lineGeo([a, b]), threadMat); l.frustumCulled = false; scene.add(l); return l; };
-  { const e = eslots.eyes; thread(V(e.x, -52 + cageH('eyes'), e.z), V(e.x, -40.5, e.z).addScaledVector(toEureka, 4)); }
-  const leaving = { body: 0, face: 0.35 }; // Face set out later than Body
-  for (const [id, lag] of Object.entries(leaving)) {
-    const o = O[id](); o.group.scale.setScalar(1.3); scene.add(o.group);
-    const from = eslots[id].clone().setY(-52 + cageH(id) * 0.5), to = eslots[id].clone().addScaledVector(toEureka, 5).setY(-42);
-    const l = thread(V(from.x, -52 + cageH(id), from.z), from);
-    const phase = from.x * 1.7 + from.z;
-    anims.push((t, ctx) => {
-      const d = THREE.MathUtils.smoothstep((ctx.u - U.cost) / (U.forge - U.cost) - lag * 0.5, 0, 1);
-      o.group.position.lerpVectors(from, to, 0.2 + 0.7 * d).y += Math.sin(t * 0.9 + phase) * 0.15;
-      o.group.rotation.z = Math.sin(t * 0.4 + phase) * 0.15;
-      const p = l.geometry.attributes.position; p.setXYZ(1, o.group.position.x, o.group.position.y - 0.8, o.group.position.z); p.needsUpdate = true;
-      o.update(t, ctx.near('twin', 0.04));
-    });
+  for (const [id, reach] of [['eyes', 4], ['body', 4.8], ['face', 5.2]]) {
+    const e = eslots[id];
+    thread(V(e.x, -52 + cageH(id), e.z), V(e.x, -40.5, e.z).addScaledVector(toEureka, reach));
   }
   {
     const tops = [];

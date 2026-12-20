@@ -98,18 +98,20 @@ materials. We demade them:
   and a red risk seam.
 - **Hands** is a dark tool with three enamel jaws and a hot cutting edge.
 - **Imagination** is an opal seed wrapped in curling ribbon petals.
+- **Body** is a green-black load-bearing graph stone bound in enamel stress ribs
+  with checkpoint pearls embedded at their intersections.
 - **Life** is a teal nautilus shell carrying an ember and memory beads.
 - **Eyes** is a black-glass lens in blue-metal gimbals, behind spiral aperture
   petals that narrow as evidence arrives, with cyan evidence sparks.
+- **Face** is a translucent speech lantern with a warm throat, swept speech
+  ribbon, dim inner draft pearls, and bright outer posted pearls.
 
-They sit on Aquarium's own orbit slots, so the camera's circuit around the
-chamber is the Aquarium layout. The seat where Epiphany kept her Face belongs
-to the viewer: in Eureka, the operator is a human.
+All eight sit on Aquarium's own orbit slots in Eureka's chamber, facing the
+operator's seat from the entrance.
 
 Epiphany's chamber is the vanishing twin: the twin absorbed before birth, whose
-cells the survivor carries. All eight cages still stand, mostly empty. Eyes has
-already gone to Eureka; Body and Face rise out of their cages and drift toward
-her as you pass.
+cells the survivor carries. All eight cages now stand empty, with departing
+threads rising from Eyes, Body, and Face toward Eureka's chamber above.
 
 ## The thing at the far plane
 

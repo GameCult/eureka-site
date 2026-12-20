@@ -288,31 +288,138 @@ export function eyes() {
   };
 }
 
-// ---------- organs only Epiphany had (Face, Body): lower detail, they drift in her chamber ----------
-
-// Face: speech lantern. Translucent bell, warm throat, pearls around the lip.
+// Face (Persona): speech anemone / phoneme lantern. Translucent superquadric bell with flared lip,
+// continuous living mouth aperture, warm throat glow, swept speech ribbon, dim inner draft pearls,
+// and brighter outer posted pearls escaping along wider streamlines as k rises.
 export function face() {
   const group = new THREE.Group();
-  group.add(new THREE.Mesh(lathe([[0, 1], [0.45, 0.85], [0.7, 0.4], [0.8, 0], [0.95, -0.3], [0.7, -0.36]], 9), ps1({ color: 0xf1d2b0, rim: 0xffe4c0, alpha: 0.6, side: THREE.DoubleSide })));
-  const throat = new THREE.Mesh(new THREE.CircleGeometry(0.5, 8), ps1({ color: 0xffa860, emissive: true }));
-  throat.rotation.x = Math.PI / 2; throat.position.y = -0.1; group.add(throat);
-  const pearls = [...Array(5)].map(() => { const p = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), ps1({ color: 0xfff2dc, emissive: true })); group.add(p); return p; });
-  return { group, update(t) { pearls.forEach((p, i) => { const a = t * 0.6 + i * 1.26, r = 0.9 + 0.25 * Math.sin(t + i); p.position.set(Math.cos(a) * r, -0.4 + 0.1 * Math.sin(t * 2 + i), Math.sin(a) * r); }); } };
+  const bell = new THREE.Mesh(
+    lathe([[0, 1.04], [0.36, 0.96], [0.64, 0.68], [0.78, 0.28], [0.82, -0.08], [0.98, -0.34], [0.78, -0.42], [0.58, -0.22]], 12),
+    ps1({ color: 0xf1d2b0, rim: 0xffe4c0, alpha: 0.58, side: THREE.DoubleSide }),
+  );
+  const throat = new THREE.Mesh(
+    new THREE.SphereGeometry(0.42, 10, 6),
+    ps1({ color: 0xffa860, emissive: true }),
+  );
+  throat.scale.set(1, 0.65, 1); throat.position.y = -0.05;
+  const aperture = new THREE.Mesh(
+    new THREE.TorusGeometry(0.56, 0.045, 4, 18),
+    ps1({ color: 0xffd29a, emissive: true }),
+  );
+  aperture.rotation.x = Math.PI / 2; aperture.position.y = -0.34;
+  // Swept lemniscate speech ribbon cycling around the mouth-flow field.
+  const ribbonPts = [...Array(33)].map((_, i) => {
+    const a = i / 32 * Math.PI * 2;
+    return V(Math.cos(a) * 1.12, -0.38 + Math.sin(a * 2) * 0.22, Math.sin(a) * 0.82);
+  });
+  const ribbon = lines(ribbonPts, 0xffd09a);
+  group.add(bell, throat, aperture, ribbon);
+
+  // Draft pearls orbit close and dim inside the bell; posted pearls escape wider and brighter outside.
+  const drafts = [...Array(4)].map(() => {
+    const p = new THREE.Mesh(new THREE.OctahedronGeometry(0.065, 0), ps1({ color: 0xc8a98a, emissive: true }));
+    group.add(p); return p;
+  });
+  const posts = [...Array(6)].map(() => {
+    const p = new THREE.Mesh(new THREE.OctahedronGeometry(0.09, 0), ps1({ color: 0xfff2dc, emissive: true }));
+    group.add(p); return p;
+  });
+  return {
+    group,
+    update(t, k = 0.5) {
+      const breath = 0.5 + 0.5 * Math.sin(t * 1.8);
+      const open = 0.35 + 0.65 * k;
+      throat.scale.set(0.85 + 0.25 * open + 0.06 * breath, 0.55 + 0.15 * open, 0.85 + 0.25 * open + 0.06 * breath);
+      aperture.scale.set(0.88 + 0.22 * open, 0.55 + 0.55 * open, 1); // narrow crescent when quiet, fuller oval when speaking
+      ribbon.rotation.y = t * 0.35;
+      ribbon.scale.setScalar(0.82 + 0.28 * open);
+      drafts.forEach((p, i) => {
+        const a = -t * 0.7 + i * Math.PI / 2, r = 0.38 + 0.08 * Math.sin(t * 1.5 + i);
+        p.position.set(Math.cos(a) * r, -0.15 + 0.14 * Math.sin(t * 1.7 + i), Math.sin(a) * r);
+      });
+      posts.forEach((p, i) => {
+        const a = t * 0.55 + i * Math.PI / 3, r = 0.92 + 0.34 * open + 0.14 * Math.sin(t * 1.3 + i);
+        p.position.set(Math.cos(a) * r, -0.38 + 0.18 * Math.sin(t * 2.1 + i), Math.sin(a) * r);
+      });
+    },
+  };
 }
 
-// Body: load-bearing graph stone. Soft geode mass, enamel stress ribs, checkpoint pearls.
+// Body (Modeling): living load-bearing graph stone. Heavy green-black flattened geode mass,
+// surface-domain enamel stress ribs (equator, meridian, two loxodromes), warm crown core,
+// dark fault seams that tighten with confidence (k), and checkpoint pearls embedded at intersections.
 export function body() {
   const group = new THREE.Group();
-  const stone = new THREE.Mesh(flat(new THREE.IcosahedronGeometry(0.95, 1)), ps1({ color: 0x22332a, rim: 0x5b8f74 }));
-  stone.scale.y = 0.72; group.add(stone);
-  const ribs = new THREE.Group(); ribs.scale.set(1.02, 0.74, 1.02); group.add(ribs);
-  ribs.add(lines(circlePts(0.97, 20), 0x9fe0bf));
-  for (const r of [0, 0.9, -0.9]) { const m = lines(circlePts(0.97, 20), 0x9fe0bf); m.rotation.set(Math.PI / 2, r, 0); ribs.add(m); }
-  for (let i = 0; i < 6; i++) {
-    const p = new THREE.Mesh(new THREE.OctahedronGeometry(0.09, 0), ps1({ color: 0xfff4d6, emissive: true }));
-    const a = i / 6 * Math.PI * 2; p.position.set(Math.cos(a) * 0.99, 0, Math.sin(a) * 0.99); ribs.add(p);
+  const mass = new THREE.Group(); group.add(mass);
+  // Superellipsoid-like flattened geode profile (exponent ~0.72, soft flat base).
+  const geodePts = [...Array(13)].map((_, i) => {
+    const th = (i / 12 - 0.5) * Math.PI;
+    const c = Math.cos(th), s = Math.sin(th);
+    const r = Math.pow(Math.max(0, c), 0.72) * 1.02;
+    const y = Math.sign(s) * Math.pow(Math.abs(s), 0.72) * 0.76;
+    return [r, y];
+  });
+  const stone = new THREE.Mesh(flat(lathe(geodePts, 10)), ps1({ color: 0x22332a, rim: 0x5b8f74 }));
+  const coreGlow = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), ps1({ color: 0xffd28a, emissive: true }));
+  coreGlow.position.y = 0.76;
+  mass.add(stone, coreGlow);
+
+  // Sample points on the same superellipsoid surface so stress ribs stay seated on the body.
+  const surf = (phi, th, lift = 1.03) => {
+    const c = Math.cos(th), s = Math.sin(th);
+    const r = Math.pow(Math.max(0, c), 0.72) * 1.02 * lift;
+    const y = Math.sign(s) * Math.pow(Math.abs(s), 0.72) * 0.76 * lift;
+    return V(Math.cos(phi) * r, y, Math.sin(phi) * r);
+  };
+  const N = 28;
+  // Equator rib
+  mass.add(lines([...Array(N + 1)].map((_, i) => surf(i / N * Math.PI * 2, 0)), 0x9fe0bf));
+  // Primary meridian + orthogonal meridian ribs
+  for (const basePhi of [0, Math.PI / 2]) {
+    mass.add(lines([...Array(N + 1)].map((_, i) => {
+      const a = i / N * Math.PI * 2;
+      return surf(basePhi + (Math.cos(a) < 0 ? Math.PI : 0), Math.asin(Math.sin(a)));
+    }), 0x8ad8b2));
   }
-  return { group, update(t) { stone.scale.y = 0.72 + Math.sin(t * 0.9) * 0.02; group.rotation.y = t * 0.05; } };
+  // Two diagonal loxodrome load paths
+  for (const sgn of [1, -1]) {
+    mass.add(lines([...Array(N + 1)].map((_, i) => {
+      const s = i / N * 2 - 1; // -1..1
+      return surf(s * Math.PI * 0.85 * sgn + Math.PI / 4, s * 1.28);
+    }), 0xb4f0d0));
+  }
+  // Dark fault seams between ribs (narrow and fade as confidence k rises).
+  const faults = [0.65, -2.45].map(phi0 => {
+    const f = lines([...Array(9)].map((_, i) => {
+      const s = i / 8 - 0.5;
+      return surf(phi0 + s * 0.42, s * 0.65 + 0.18, 1.035);
+    }), 0x060d0a);
+    mass.add(f); return f;
+  });
+  // Embedded checkpoint pearls at rib intersections (equator + upper/lower load nodes).
+  const pearlCoords = [
+    [0, 0], [Math.PI / 2, 0], [Math.PI, 0], [3 * Math.PI / 2, 0],
+    [Math.PI / 4, 0.58], [5 * Math.PI / 4, 0.58], [3 * Math.PI / 4, -0.52], [7 * Math.PI / 4, -0.52],
+  ];
+  const pearls = pearlCoords.map(([phi, th]) => {
+    const p = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), ps1({ color: 0xfff4d6, emissive: true }));
+    p.position.copy(surf(phi, th, 1.04));
+    mass.add(p); return p;
+  });
+  return {
+    group,
+    update(t, k = 0.5) {
+      const breathe = 1 + Math.sin(t * 0.9) * 0.025;
+      mass.scale.set(1, breathe, 1); // breathing preserves surface-domain rib registration
+      group.rotation.y = t * 0.11;
+      coreGlow.scale.setScalar(0.85 + 0.35 * k + Math.sin(t * 2.1) * 0.08);
+      faults.forEach(f => { f.visible = k < 0.75; });
+      pearls.forEach((p, i) => {
+        const lit = k > (i + 0.5) / (pearls.length + 1) ? 1.15 : 0.72;
+        p.scale.setScalar(lit + 0.08 * Math.sin(t * 2.5 + i));
+      });
+    },
+  };
 }
 
 // Scaffolding: what stands of Epiphany after Eureka absorbed her.
@@ -329,7 +436,7 @@ export function scaffold(w, h) {
 
 // Aquarium orbit slots: angle (deg) and ring fraction around Self.
 export const SLOTS = {
-  imagination: [135, 0.78], eyes: [35, 0.86], body: [215, 0.66], hands: [270, 0.82], soul: [325, 0.78], life: [80, 0.62],
+  imagination: [135, 0.78], eyes: [35, 0.86], body: [215, 0.66], hands: [270, 0.82], soul: [325, 0.78], life: [80, 0.62], face: [298, 0.58],
 };
 /** Aquarium's XY grid mapped onto world XZ: +Y (grid forward) points away from the viewer, toward -z. */
 export function slot(center, id, r) {
