@@ -2,7 +2,7 @@
 // One timeline owns everything: scroll position -> path parameter u -> camera, organs, staccato lines.
 import * as THREE from 'three';
 import { shared, framebuffer } from './ps1.js?v=20261220c';
-import { buildWorld } from './world.js?v=20261220c';
+import { buildWorld } from './world.js?v=20270102a';
 
 const smooth = (x) => x * x * (3 - 2 * x);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -169,7 +169,7 @@ function boot() {
   } else {
     function tick(now) {
       if (!alive) return;
-      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
       fps += (1 / Math.max(dt, 1e-3) - fps) * 0.05;
       render(now / 1000, dt);
       rafId = requestAnimationFrame(tick);

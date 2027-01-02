@@ -3,7 +3,7 @@
 //        -> archive -> the vanishing twin's chamber -> second shaft -> back to the hall.
 import * as THREE from 'three';
 import { C, ps1, rng, canvas, texOf, tex, noise, flat, tiles, merge, mat4, lineGeo, circlePts } from './ps1.js?v=20261220c';
-import * as O from './organs.js?v=20261220c';
+import * as O from './organs.js?v=20270102a';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
