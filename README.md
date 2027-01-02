@@ -50,16 +50,19 @@ hatch, the route runs:
 
 1. Down a shaft into Eureka's organ chamber.
 2. Through a lattice where Soul's probes flip green nodes to orange.
-3. Along a gallery of specimen cases: the mutation runner's four false greens, and one empty case.
+3. Along a gallery of specimen cases: three recorded scars (false greens, kill by name, context burn) and one empty case.
 4. Past an archive where the rules keep their evidence.
 5. Into the vanishing twin's chamber, where Epiphany's scaffolding stands mostly
    empty.
 6. Up a second shaft into the hall, where the monument has now split along its
    crack.
 
-One number owns all of it. Scroll position becomes a path parameter `u`, and `u`
-drives the camera, the organs, the probe animation, the staccato lines, and the
-monument splitting at the end. There is no second clock to drift out of sync.
+Scroll position maps to a path parameter `u` (eased over time in full motion,
+snapped in reduced motion), and `u` drives the camera, organ proximity focus,
+the probe descent, the sky aperture opening, and the monument splitting at the
+end. Staccato lines read scroll position directly so text pins cleanly to the
+viewport, while ambient idle motion runs on wall clock `t` (frozen under
+reduced motion).
 
 ## Going full PlayStation
 

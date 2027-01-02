@@ -60,7 +60,7 @@
     </div>
   </section>
 
-  <section class="prose" data-stop="method">
+  <section id="method" class="prose" data-stop="method">
     <div class="panel">
       <p class="label">What Eureka actually is</p>
       <h2>Plugs into your harness. Outlives the session.</h2>
@@ -70,7 +70,7 @@
   </section>
 
   <!-- Eureka's organ chamber -->
-  <section class="prose right" data-stop="faculties">
+  <section id="faculties" class="prose right" data-stop="faculties">
     <div class="panel">
       <p class="label">Eight faculties, one operator</p>
       <h2>Separate charters, separate jobs.</h2>
@@ -102,7 +102,7 @@
     </div>
   </section>
 
-  <section class="prose right" data-stop="soul">
+  <section id="soul" class="prose right" data-stop="soul">
     <div class="panel">
       <p class="label">Soul</p>
       <h2>Assumes Hands is wrong and tries to prove it.</h2>
@@ -225,11 +225,11 @@
       <p class="label">The vanishing twin</p>
       <h2>Eureka carries what was Epiphany.</h2>
       <p>Eureka grew beside Epiphany, a larger organism with the same faculty names. On 2026-10-01 the operator archived her: "Eureka absorbed her in the womb as fetuses sometimes do." All eight cages stand empty in this chamber now; her anatomy moved upstairs into Eureka.</p>
-      <p>Today, eight resident Minds run on that shared anatomy, each with its own Huginn memory store, repositories, and persistent Self session, while their sandboxed Faces and a community moderator speak on Matrix from the same store.</p>
+      <p>Today, eight resident Minds run on that shared anatomy, each with its own Huginn memory store, repositories, and live interactive Self; their persistent sandboxed Faces run on the same store to speak on Matrix, while a stateless moderator watches public chat.</p>
     </div>
   </section>
 
-  <section class="prose" data-stop="forge">
+  <section id="forge" class="prose" data-stop="forge">
     <div class="panel">
       <p class="label">Open source, on our own forge</p>
       <h2>Hosted by us, off GitHub.</h2>
@@ -239,13 +239,14 @@
   </section>
 
   <!-- Back in the hall -->
-  <section class="prose right" data-stop="home">
+  <section id="install" class="prose right" data-stop="home">
     <div class="panel">
       <p class="label">Install</p>
       <h2>Point it at something you are proud of.</h2>
       <pre><code>git clone https://eureka.gamecult.org/forge/GameCult/Eureka.git
 cd Eureka
-python3 tools/install.py --target antigravity # or antigravity-face | claude | codex | generic</code></pre>
+python3 tools/install.py --target antigravity # or antigravity-face | claude | codex (Windows: py -3 / python)
+python3 tools/install.py --target generic --dest DIR</code></pre>
       <p>Every harness gets the same charters, doctrine, and tools; only the adapter wiring changes. To try one falsification pass in ten minutes without installing Huginn, start with <a href="https://eureka.gamecult.org/forge/GameCult/Eureka/src/branch/main/demo/README.md"><code>demo/</code></a>. Check <a href="https://eureka.gamecult.org/forge/GameCult/Eureka/src/branch/main/references/changelog.md"><code>references/changelog.md</code></a> for the scar behind every rule, then run it on something you care about and see what survives.</p>
       <p class="fine"><a href="https://gamecult.org/">GameCult</a> is the worker-owned home of all of this: a Commons for collaboration between humans and Minds.</p>
     </div>
