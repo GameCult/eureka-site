@@ -176,7 +176,7 @@ export function buildWorld() {
     const sh = new THREE.Mesh(new THREE.CircleGeometry(0.9 * scale, 8), shadowMat);
     sh.rotation.x = -Math.PI / 2; sh.position.set(pos.x, floorY + 0.03, pos.z); scene.add(sh);
     const phase = pos.x * 1.7 + pos.z;
-    anims.push((t, ctx) => { o.group.position.y = pos.y + Math.sin(t * 1.3 + phase) * 0.12 * scale; o.update(t, ctx.near(id)); });
+    anims.push((t, ctx, dt) => { o.group.position.y = pos.y + Math.sin(t * 1.3 + phase) * 0.12 * scale; o.update(t, ctx.near(id), dt); });
     return o;
   }
 
@@ -412,12 +412,12 @@ function aperture() {
 
   // Underground the aperture fades to a faint presence; it returns in full on the climb out.
   const skyMats = []; root.traverse(o => { if (o.material?.uniforms?.uFogMax) skyMats.push([o.material, o.material.uniforms.uFogMax.value]); });
-  const skyUpdate = (t, u, camY) => {
+  const skyUpdate = (t, u, camY, dt = 1 / 60) => {
     const vis = 0.3 + 0.7 * THREE.MathUtils.smoothstep(camY, -16, -2);
     for (const [m, base] of skyMats) m.uniforms.uFogMax.value = 1 - (1 - base) * vis;
     const open = 0.2 + 0.75 * u; // the aperture opens as the page goes on
     blades.forEach(b => { b.holder.rotation.z = b.sign * open * 0.62; });
-    root.rotateZ(0.00025);
+    root.rotateZ(0.015 * dt);
     coreGlow.scale.setScalar(1 + Math.sin(t * 1.1) * 0.12);
     stations.forEach(s => { const a = s.a + t * s.sp; s.m.position.set(Math.cos(a) * s.rad, Math.sin(a) * s.rad, s.z); s.m.rotation.y = t * 0.5; });
   };

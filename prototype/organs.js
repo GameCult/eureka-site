@@ -33,9 +33,9 @@ export function self() {
   });
   return {
     group,
-    update(t, k) {
+    update(t, k, dt = 1 / 60) {
       core.scale.setScalar(1 + Math.sin(t * 1.4) * 0.04); // heartbeat
-      rails.forEach(({ rail, frame, speed }) => { rail.rotation.z = t * speed; frame.rotation.y += 0.0008; });
+      rails.forEach(({ rail, frame, speed }) => { rail.rotation.z = t * speed; frame.rotation.y += 0.048 * dt; });
       band.material.uniforms.uRim.value.setHex(k > 0.5 ? 0xfff6d0 : 0xffe0a0);
     },
   };
