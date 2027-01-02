@@ -16,7 +16,7 @@ Served at **https://eureka.gamecult.org/**.
   - Run locally: `python -m http.server 8765 --directory prototype`.
   - `BRIEF.md` and `gpt6-copy.md`: the two source briefs; `docs/research/landing-claims-audit-2026-10-09.md`: copy claims labelled CURRENT, STALE or UNVERIFIED against the doctrine.
 - **Live:** the page served at https://eureka.gamecult.org/ from `prototype/`; deployment is in `gamecult-ops` at `runbooks/eureka-prototype-yggdrasil.md`.
-- **Planned:** nothing recorded in this repo beyond refreshing copy flagged STALE or UNVERIFIED in the audit.
+- **Planned:** nothing currently queued in this repo beyond maintenance as Eureka's doctrine and install path evolve.
 
 ## Two briefs, neither in charge
 
@@ -52,8 +52,8 @@ hatch, the route runs:
 2. Through a lattice where Soul's probes flip green nodes to orange.
 3. Along a gallery of specimen cases: three recorded scars (false greens, kill by name, context burn) and one empty case.
 4. Past an archive where the rules keep their evidence.
-5. Into the vanishing twin's chamber, where Epiphany's scaffolding stands mostly
-   empty.
+5. Into the vanishing twin's chamber, where all eight of Epiphany's cages stand
+   empty, with departing threads rising toward Eureka's chamber above.
 6. Up a second shaft into the hall, where the monument has now split along its
    crack.
 
@@ -167,7 +167,7 @@ GameCult is for, so it's all MIT: take any of it.
   let everything else read that one number. The framing shift away from text
   panels is another 10 lines on top.
 - **The organs** in [`prototype/organs.js`](prototype/organs.js) are
-  self-contained builders. Each one returns a `{ group, update(t, k) }` object
+  self-contained builders. Each one returns a `{ group, update(t, k, dt) }` object
   you can drop into any three.js scene, as long as `ps1.js` comes with it.
 
 If you make something with them, we'd love to see it.

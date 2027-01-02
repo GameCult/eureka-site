@@ -7,7 +7,7 @@
 <meta name="description" content="Eureka: persistent repo stewardship for coding agents. Portable across harnesses, backed by typed memory, and built so nothing grades its own work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Montserrat:wght@100;200&family=Ubuntu:wght@300;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Montserrat:wght@100;200&family=Ubuntu:wght@300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20270102b">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 </head>
@@ -176,7 +176,7 @@
   <section class="prose right" data-stop="case2">
     <div class="panel">
       <p class="label">Specimen 02 · Cleanup by name</p>
-      <h2>An agent cleaned up a hung worker and wiped the workstation.</h2>
+      <h2>An agent cleaned up a hung worker and killed every Node process on the workstation.</h2>
       <p>When a background test stalled, the agent killed every Node process by name instead of the PID it spawned, taking down unrelated services on a shared machine. The rule went straight into the changelog: capture the PID you launched and kill nothing else.</p>
     </div>
   </section>
@@ -240,9 +240,9 @@
       <h2>Point it at something you are proud of.</h2>
       <pre><code>git clone https://eureka.gamecult.org/forge/GameCult/Eureka.git
 cd Eureka
-python3 tools/install.py --target antigravity # or antigravity-face | claude | codex (Windows: py -3 / python)
-python3 tools/install.py --target generic --dest DIR</code></pre>
-      <p>Every harness gets the same charters, doctrine, and tools; only the adapter wiring changes. To try one falsification pass in ten minutes without installing Huginn, start with <a href="https://eureka.gamecult.org/forge/GameCult/Eureka/src/branch/main/demo/README.md"><code>demo/</code></a>. Check <a href="https://eureka.gamecult.org/forge/GameCult/Eureka/src/branch/main/references/changelog.md"><code>references/changelog.md</code></a> for the scar behind every rule, then run it on something you care about and see what survives.</p>
+python3 tools/install.py --target antigravity</code></pre>
+      <p>Swap <code>antigravity</code> for <code>claude</code> or <code>codex</code>, or run <code>python3 tools/install.py --target generic --dest /path/to/repo</code> for any <code>.agents/</code> harness (on Windows, use <code>py -3</code> or <code>python</code>). All four pipeline targets install the same charters, doctrine, and tools; only the adapter wiring changes.</p>
+      <p>Full typed memory runs on <a href="https://eureka.gamecult.org/forge/GameCult/Huginn">Huginn</a> (setup in <a href="https://eureka.gamecult.org/forge/GameCult/Eureka/src/branch/main/README.md"><code>Eureka/README.md</code></a>). To run one zero-dependency falsification pass in ten minutes without Huginn, start with <a href="https://eureka.gamecult.org/forge/GameCult/Eureka/src/branch/main/demo/README.md"><code>demo/</code></a>. Check <a href="https://eureka.gamecult.org/forge/GameCult/Eureka/src/branch/main/references/changelog.md"><code>references/changelog.md</code></a> for the scar behind every rule, then run it on something you care about and see what survives.</p>
       <p class="fine"><a href="https://gamecult.org/">GameCult</a> is the worker-owned home of all of this: a Commons for collaboration between humans and Minds.</p>
     </div>
   </section>

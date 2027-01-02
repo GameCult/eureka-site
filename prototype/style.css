@@ -73,7 +73,8 @@ section.right { justify-content: flex-end; }
   .line { padding: .3em .45em; }
 }
 
+#install .panel { max-width: min(42rem, 100%); }
 code { font: 400 .92em var(--mono); color: var(--heading); }
 pre { margin: 0 0 1em; padding: .8rem 1rem; background: var(--ground); border: 1px solid #22303e; overflow-x: auto; }
-pre code { font-size: .8rem; white-space: pre; }
+pre code { font-size: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .fine { font-size: .92rem; opacity: .85; }
