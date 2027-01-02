@@ -51,7 +51,7 @@ void main() {
   vLight = vec3(0.30, 0.34, 0.42) + vec3(0.95, 0.9, 0.82) * max(dot(n, uLightDir), 0.0); // per-vertex (Gouraud)
 #endif
 #ifdef RIM
-  vRimC = uRim * pow(1.0 - abs(dot(n, normalize(-mv.xyz))), 2.0); // Fresnel, per vertex
+  vRimC = uRim * pow(max(0.0, 1.0 - abs(dot(n, normalize(-mv.xyz)))), 2.0); // Fresnel, per vertex
 #else
   vRimC = vec3(0.0);
 #endif
@@ -152,6 +152,11 @@ export function framebuffer(renderer) {
       renderer.autoClear = true;
       renderer.setRenderTarget(null); renderer.render(postScene, postCam);
     },
+    dispose() {
+      rt.dispose();
+      quad.geometry.dispose();
+      quad.material.dispose();
+    },
   };
 }
 
@@ -160,7 +165,9 @@ export function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 |
 
 export function canvas(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d'); g.imageSmoothingEnabled = false; draw(g, w, h);
+  const g = c.getContext('2d');
+  if (!g) throw new Error('2D canvas context unavailable');
+  g.imageSmoothingEnabled = false; draw(g, w, h);
   return c;
 }
 export function texOf(c, repeat = false) {

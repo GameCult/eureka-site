@@ -1,10 +1,10 @@
 // PS1 demakes of the Epiphany organs, after Aquarium's visual language
 // (Aquarium/docs/epiphany-agent-sdf-visual-language.md). Each keeps its organ's
 // silhouette, palette and motion grammar; the SDF raymarching becomes low-poly.
-// Every builder returns { group, update(t, k) } where k in [0,1] is how close the
+// Every builder returns { group, update(t, k, dt) } where k in [0,1] is how close the
 // camera's scroll position is to that organ's stop (0 far, 1 at the stop).
 import * as THREE from 'three';
-import { ps1, flat, lineGeo, circlePts } from './ps1.js?v=20261220c';
+import { ps1, flat, lineGeo, circlePts } from './ps1.js?v=20270102b';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const lathe = (pts, segs) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), segs);

@@ -2,50 +2,52 @@
 // Route: hall -> hatch + shaft -> Eureka's organ chamber -> lattice -> specimen gallery
 //        -> archive -> the vanishing twin's chamber -> second shaft -> back to the hall.
 import * as THREE from 'three';
-import { C, ps1, rng, canvas, texOf, tex, noise, flat, tiles, merge, mat4, lineGeo, circlePts } from './ps1.js?v=20261220c';
-import * as O from './organs.js?v=20270102a';
+import { C, ps1, rng, canvas, texOf, tex, noise, flat, tiles, merge, mat4, lineGeo, circlePts } from './ps1.js?v=20270102b';
+import * as O from './organs.js?v=20270102b';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-// ---------- textures ----------
-const tabletCanvas = canvas(80, 96, (g, w, h) => {
-  noise(g, w, h, '#3a4757', 0.25, 3);
-  g.textAlign = 'center'; g.font = 'bold 17px Georgia, serif';
-  [['ALL', 34], ['TESTS', 54], ['PASSING', 74]].forEach(([s, y]) => {
-    g.fillStyle = '#56657a'; g.fillText(s, w / 2 + 1, y + 1);
-    g.fillStyle = '#141c26'; g.fillText(s, w / 2, y);
+// ---------- textures (built lazily inside buildWorld so module import never touches Canvas2D) ----------
+function buildTextures() {
+  const tabletCanvas = canvas(80, 96, (g, w, h) => {
+    noise(g, w, h, '#3a4757', 0.25, 3);
+    g.textAlign = 'center'; g.font = 'bold 17px Georgia, serif';
+    [['ALL', 34], ['TESTS', 54], ['PASSING', 74]].forEach(([s, y]) => {
+      g.fillStyle = '#56657a'; g.fillText(s, w / 2 + 1, y + 1);
+      g.fillStyle = '#141c26'; g.fillText(s, w / 2, y);
+    });
+    g.strokeStyle = '#05090d'; g.lineWidth = 2; g.beginPath();
+    [[42, 0], [38, 14], [43, 26], [37, 40], [42, 55], [36, 70], [41, 84], [39, 96]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.stroke();
   });
-  g.strokeStyle = '#05090d'; g.lineWidth = 2; g.beginPath();
-  [[42, 0], [38, 14], [43, 26], [37, 40], [42, 55], [36, 70], [41, 84], [39, 96]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
-  g.stroke();
-});
-const half = (x0) => texOf(canvas(40, 96, (g) => g.drawImage(tabletCanvas, x0, 0, 40, 96, 0, 0, 40, 96)));
+  const half = (x0) => texOf(canvas(40, 96, (g) => g.drawImage(tabletCanvas, x0, 0, 40, 96, 0, 0, 40, 96)));
 
-const T = {
-  stone: tex(32, 32, (g, w, h) => noise(g, w, h, '#2b3746', 0.25, 1), true),
-  tile: tex(32, 32, (g, w, h) => { noise(g, w, h, '#1b2632', 0.22, 2); g.fillStyle = '#0d151d'; g.fillRect(0, 0, w, 1); g.fillRect(0, 0, 1, h); }, true),
-  grid: tex(32, 32, (g, w, h) => { noise(g, w, h, '#0e1a20', 0.18, 9); g.fillStyle = '#1b4a48'; g.fillRect(0, 0, w, 1); g.fillRect(0, 0, 1, h); }, true),
-  tabletL: half(0), tabletR: half(40),
-  checks: tex(32, 32, (g, w, h) => {
-    g.fillStyle = '#081510'; g.fillRect(0, 0, w, h); g.fillStyle = '#12301f'; g.fillRect(3, 3, w - 6, h - 6);
-    g.strokeStyle = '#4dff88'; g.lineWidth = 3; g.beginPath(); g.moveTo(9, 17); g.lineTo(14, 22); g.lineTo(24, 10); g.stroke();
-  }, true),
-  hatch: tex(64, 64, (g, w, h) => {
-    noise(g, w, h, '#3c4756', 0.3, 4);
-    g.fillStyle = '#1a222c'; [[4, 4], [56, 4], [4, 56], [56, 56]].forEach(([x, y]) => g.fillRect(x, y, 4, 4));
-    g.fillStyle = '#3fd77a'; g.font = 'bold 15px monospace'; g.textAlign = 'center'; g.fillText('GREEN', 32, 37);
-  }),
-  shaft: tex(32, 32, (g, w, h) => { noise(g, w, h, '#0f1f19', 0.25, 5); g.fillStyle = '#2c4a3a'; g.fillRect(6, 14, 20, 2); }, true),
-  cabinet: tex(96, 128, (g, w, h) => {
-    noise(g, w, h, '#1a1410', 0.2, 6); g.strokeStyle = '#5a4130'; g.lineWidth = 2;
-    for (let i = 0; i <= 3; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, h); g.stroke(); }
-    for (let j = 0; j <= 4; j++) { g.beginPath(); g.moveTo(0, j * 32); g.lineTo(w, j * 32); g.stroke(); }
-    g.fillStyle = '#b8a888'; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) g.fillRect(i * 32 + 9, j * 32 + 26, 14, 3);
-  }),
-  wood: tex(32, 32, (g, w, h) => { noise(g, w, h, '#3a291c', 0.2, 12); g.fillStyle = '#2a1d14'; for (let y = 3; y < h; y += 7) g.fillRect(0, y, w, 1); }, true),
-  slab: tex(16, 32, (g, w, h) => { noise(g, w, h, '#4a5666', 0.25, 13); g.fillStyle = '#232c38'; for (let y = 6; y < 28; y += 4) g.fillRect(3, y, 10 - (y % 3) * 2, 1); }),
-  survived: tex(64, 12, (g, w) => { g.fillStyle = '#1a0f07'; g.fillRect(0, 0, w, 12); g.fillStyle = '#ff8a2a'; g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.fillText('SURVIVED', w / 2, 9); }),
-};
+  return {
+    stone: tex(32, 32, (g, w, h) => noise(g, w, h, '#2b3746', 0.25, 1), true),
+    tile: tex(32, 32, (g, w, h) => { noise(g, w, h, '#1b2632', 0.22, 2); g.fillStyle = '#0d151d'; g.fillRect(0, 0, w, 1); g.fillRect(0, 0, 1, h); }, true),
+    grid: tex(32, 32, (g, w, h) => { noise(g, w, h, '#0e1a20', 0.18, 9); g.fillStyle = '#1b4a48'; g.fillRect(0, 0, w, 1); g.fillRect(0, 0, 1, h); }, true),
+    tabletL: half(0), tabletR: half(40),
+    checks: tex(32, 32, (g, w, h) => {
+      g.fillStyle = '#081510'; g.fillRect(0, 0, w, h); g.fillStyle = '#12301f'; g.fillRect(3, 3, w - 6, h - 6);
+      g.strokeStyle = '#4dff88'; g.lineWidth = 3; g.beginPath(); g.moveTo(9, 17); g.lineTo(14, 22); g.lineTo(24, 10); g.stroke();
+    }, true),
+    hatch: tex(64, 64, (g, w, h) => {
+      noise(g, w, h, '#3c4756', 0.3, 4);
+      g.fillStyle = '#1a222c'; [[4, 4], [56, 4], [4, 56], [56, 56]].forEach(([x, y]) => g.fillRect(x, y, 4, 4));
+      g.fillStyle = '#3fd77a'; g.font = 'bold 15px monospace'; g.textAlign = 'center'; g.fillText('GREEN', 32, 37);
+    }),
+    shaft: tex(32, 32, (g, w, h) => { noise(g, w, h, '#0f1f19', 0.25, 5); g.fillStyle = '#2c4a3a'; g.fillRect(6, 14, 20, 2); }, true),
+    cabinet: tex(96, 128, (g, w, h) => {
+      noise(g, w, h, '#1a1410', 0.2, 6); g.strokeStyle = '#5a4130'; g.lineWidth = 2;
+      for (let i = 0; i <= 3; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, h); g.stroke(); }
+      for (let j = 0; j <= 4; j++) { g.beginPath(); g.moveTo(0, j * 32); g.lineTo(w, j * 32); g.stroke(); }
+      g.fillStyle = '#b8a888'; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) g.fillRect(i * 32 + 9, j * 32 + 26, 14, 3);
+    }),
+    wood: tex(32, 32, (g, w, h) => { noise(g, w, h, '#3a291c', 0.2, 12); g.fillStyle = '#2a1d14'; for (let y = 3; y < h; y += 7) g.fillRect(0, y, w, 1); }, true),
+    slab: tex(16, 32, (g, w, h) => { noise(g, w, h, '#4a5666', 0.25, 13); g.fillStyle = '#232c38'; for (let y = 6; y < 28; y += 4) g.fillRect(3, y, 10 - (y % 3) * 2, 1); }),
+    survived: tex(64, 12, (g, w) => { g.fillStyle = '#1a0f07'; g.fillRect(0, 0, w, 12); g.fillStyle = '#ff8a2a'; g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.fillText('SURVIVED', w / 2, 9); }),
+  };
+}
 
 function bugTex(seed, bodyCol, legCol) {
   const r = rng(seed);
@@ -115,6 +117,7 @@ export const ROUTE = [
 ];
 
 export function buildWorld() {
+  const T = buildTextures();
   const scene = new THREE.Scene();
   const anims = []; // (t, ctx) => void; ctx = { u, near(id, width) }
   const posCurve = new THREE.CatmullRomCurve3(ROUTE.map(k => k.p), false, 'centripetal');
